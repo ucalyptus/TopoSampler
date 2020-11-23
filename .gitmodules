@@ -1,0 +1,6 @@
+[submodule "evaluations/gan-metrics-pytorch"]
+	path = evaluations/gan-metrics-pytorch
+	url = https://github.com/abdulfatir/gan-metrics-pytorch
+[submodule "ripser-plusplus"]
+	path = ripser-plusplus
+	url = https://github.com/captain-pool/ripser-plusplus

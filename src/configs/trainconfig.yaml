@@ -1,0 +1,9 @@
+train:
+  exptroot: ../expts # path to expt
+  exptid: null # assign random exptid
+  model: normed_vanilla
+  lips_type: 0 # 0: NA, 1: CLIP, 2: PENALTY, 3: Spectral Norm
+  gan_loss: 1 # 1: JSD, 2: EMD
+  noisy_labels : False
+  use_nl: True
+  rips_loss: True

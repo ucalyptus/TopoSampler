@@ -1,0 +1,3 @@
+losses:
+  topo:
+    match_edges: random

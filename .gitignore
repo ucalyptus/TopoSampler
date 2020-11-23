@@ -1,0 +1,15 @@
+# Pycache
+__pycache__/
+
+# VIM Temps
+.*.sw*
+
+
+# experiment logs
+expt-*/
+*.log
+
+
+# Datasets
+data/*
+!data/README.md

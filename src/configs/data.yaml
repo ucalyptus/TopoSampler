@@ -1,0 +1,4 @@
+dataset:
+  name: mnist
+  mnist:
+    path: ../data

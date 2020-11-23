@@ -1,0 +1,30 @@
+models:
+  vanilla_gan:
+    generator:
+      dims:
+        zdim: 100
+      arch:
+        dense_1: 128
+        relu_1: 0.2
+        dense_2: 256
+        relu_2: 0.2
+        dense_3: 512
+        relu_3: 0.2
+        dense_5: 784
+        tanh_1: null
+    discriminator:
+      dims:
+        input_dim: 784
+        output_dim: 1
+      arch:
+        dense_1: 512
+        relu_1: 0.2
+        dropout_1: 0.3
+        dense_2: 256
+        relu_2: 0.2
+        dropout_2: 0.3
+        dense_3: 64
+        relu_3: 0.2
+        dropout_3: 0.3
+        dense_5: 1
+        sigm_1: null

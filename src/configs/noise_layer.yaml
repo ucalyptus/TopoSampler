@@ -1,0 +1,23 @@
+models:
+  noise_layer:
+    dims:
+      zdim: 100
+      outdim: 256
+    arch:
+      dense_1: 384
+      lrelu_1: 0.2
+      dense_2: 384
+      lrelu_2: 0.2
+      dense_3: 512
+      lrelu_3: 0.2
+      dense_4: 784
+            #      dense_1: 128
+            #      relu_1: 0.2
+            #      dense_2: 256
+            #      relu_2: 0.2
+            #      bn1d_1: 256
+            #      dense_3: 512
+            #      relu_3: 0.2
+            #      bn1d_2: 512
+            #      dense_4: 784
+            #      bn1d_final: 784

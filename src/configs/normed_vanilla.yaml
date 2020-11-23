@@ -1,0 +1,31 @@
+models:
+  normed_vanilla:
+    generator:
+      dims:
+        zdim: 784
+      arch:
+        dense_1: 784
+        relu_1: 0.2
+        dense_2: 784
+        relu_2: 0.2
+        dense_3: 784
+        relu_3: 0.2
+        dense_4: 784
+        relu_4: 0.2
+        dense_5: 784
+        tanh_1: null
+    discriminator:
+      dims:
+        input_dim: 784
+        output_dim: 1
+      arch:
+        dense_1: 512
+        relu_1: 0.2
+        dense_2: 256
+        relu_2: 0.2
+        dense_3: 128
+        relu_3: 0.2
+        dense_4: 64
+        relu_4: 0.2
+        dense_5: 1
+        sigm_1: null

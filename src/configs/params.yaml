@@ -1,0 +1,8 @@
+train:
+  batch: 100
+  epochs: 150 #16
+  grad_pen_weight: 10. # Weight of grad pen (Gulrajani et. al.)
+  topo_weight: !!float 1e-2
+  gen_lr: !!float 2e-4
+  disc_lr: !!float 1e-4
+  topo_lr: !!float 1e-4
