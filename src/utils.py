@@ -37,7 +37,8 @@ def get_layer(name):
 
   def apply_fn(*args, mean, std):
     obj = layer_fn(*args)
-    obj.weight.data.normal_(mean, std)
+    if hasattr(obj, "weight"):
+      obj.weight.data.normal_(mean, std)
     if hasattr(obj, "bias"):
       obj.bias.data.fill_(0.0)
     return obj
@@ -59,10 +60,10 @@ def lipschitz_constraint(D, cons_type=LConstraint.CLIP):
     return torch.zeros(0).cuda()
 
   def penalty_fn(real_samples, fake_samples):
+    """Calculates the gradient penalty loss for WGAN GP"""
     Tensor = torch.FloatTensor
     if torch.cuda.is_available():
       Tensor = torch.cuda.FloatTensor
-    """Calculates the gradient penalty loss for WGAN GP"""
     alpha = Tensor(np.random.random((real_samples.size(0), 1)))
     real_size = real_samples.size()
     real_samples = real_samples.view([real_samples.size(0), -1])
@@ -70,8 +71,7 @@ def lipschitz_constraint(D, cons_type=LConstraint.CLIP):
                                             * fake_samples))
     interpolates = interpolates.view(real_size).requires_grad_(True)
     d_interpolates = D(interpolates)
-    fake = torch.autograd.Variable(Tensor(real_samples.shape[0], 1).fill_(
-        1.0), requires_grad=False)
+    fake = Tensor(real_samples.shape[0], 1).fill_(1.0)
     # Get gradient w.r.t. interpolates
     gradients = torch.autograd.grad(
         outputs=d_interpolates,

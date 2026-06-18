@@ -3,7 +3,6 @@ import config
 import pathlib
 import os
 import tqdm
-import math
 import importlib
 import torch
 
@@ -23,7 +22,7 @@ def build_parser():
 def main(argv):
   global conf
   traindata, testdata = dataset.get_dataset()
-  num_batches = math.ceil(traindata.length / conf.train.batch)
+  num_batches = len(traindata)
   gen, disc, nl = models.load_model(conf.train.model, conf.train.use_nl)
   trainer = train.Trainer(gen.cuda(), disc.cuda(),
                           nl.cuda() if nl else None)

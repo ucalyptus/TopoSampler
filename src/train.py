@@ -1,5 +1,6 @@
 import torch
 import torchvision
+import pathlib
 import losses
 import config
 import utils
@@ -15,6 +16,7 @@ class Trainer:
         self.conf.train.exptid, self.conf.train.exptroot,
         store_latest=bool(self.conf.train.store_latest))
     self.tb = self.utils.tbwriter
+    pathlib.Path("anim").mkdir(exist_ok=True)
     self.bs = self.conf.train.batch
     self._tepochs = self.conf.train.epochs
     lips_type = utils.LConstraint(self.conf.train.lips_type)
@@ -92,12 +94,12 @@ class Trainer:
     grid = torchvision.utils.make_grid(
             fake_images,
             normalize=True,
-            range=(-1, 1),
+            value_range=(-1, 1),
             nrow=int(min(self.bs, 25)**0.5))
     self.tb.add_image("%s/gen_out" % self.utils.exptid, grid, self.utils.peek)
     self.tb.add_scalar("%s/gen_loss" % self.utils.exptid,
                        gen_loss, self.utils.peek)
-    if self.conf.train.rips_loss:
+    if self.conf.train.rips_loss and self.nl is not None:
       self.tb.add_scalar("%s/topo_loss" % self.utils.exptid,
                          self.conf.train.topo_weight * topo_loss,
                          self.utils.peek)

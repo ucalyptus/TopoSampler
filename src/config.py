@@ -27,8 +27,10 @@ class Config(addict.Dict):
   instances = {}
 
   def __init__(self, args=None):
-    if args is None and not Config.instances:
-      raise Exception("Initate a Config Instance First!")
+    if args is None:
+      if not Config.instances:
+        raise Exception("Initate a Config Instance First!")
+      return  # already initialized, singleton returns existing object
     _parsed, config = self._parse(args, args.config)
     self._config = config
     second_copy = addict.Dict(_parsed)
@@ -51,7 +53,8 @@ class Config(addict.Dict):
     export_config_path = flattened.get("export_config_path")
     export_config = bool(flattened.get("export_config"))
     if export_config_path and export_config:
-      Config.dump(export_config_path, config.dump())
+      with open(export_config_path, "w") as f:
+        f.write(config.dump())
     return flattened, config
 
 

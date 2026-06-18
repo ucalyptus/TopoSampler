@@ -23,8 +23,7 @@ class Generator(abstract.Module):
     for key, value in self.confs.arch.items():
       if key.lower().startswith('dense'):
         attr = torch.nn.Linear(input_dim, value)
-        if input_dim == input_dim: # For experimental purposes
-          attr = torch.nn.utils.spectral_norm(attr)  # Lipschitz Constraining
+        attr = torch.nn.utils.spectral_norm(attr)  # Lipschitz Constraining
         input_dim = value
       else:
         attr = utils.get_layer(key)(value) \
@@ -39,7 +38,7 @@ class Generator(abstract.Module):
       layer = getattr(self, attr)
       assert(callable(layer))
       x = layer(x)
-    x = (x - x.min() / (x.max() - x.min())) * 2 - 1
+    x = (x - x.min()) / (x.max() - x.min() + 1e-8) * 2 - 1
     return x
 
 

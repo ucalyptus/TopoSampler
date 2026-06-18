@@ -25,16 +25,14 @@ def load_mnist():
       train_mnist,
       conf.train.batch,
       shuffle=True)
-  setattr(train_loader, "length", len(train_mnist))
   test_loader = torch.utils.data.DataLoader(
       test_mnist,
       conf.train.batch,
       shuffle=True)
-  setattr(test_loader, "length", len(test_mnist))
   return train_loader, test_loader
 
 _DATASETS = {
     "mnist": load_mnist,
-    "spheres": None,
+    "spheres": lambda: (_ for _ in ()).throw(NotImplementedError("spheres dataset not implemented")),
 }
 

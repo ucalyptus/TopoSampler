@@ -6,8 +6,9 @@ import absl.logging
 try:
   import ripsloss
 except Exception as e:
-    absl.logging.warn("Rips Loss couldn't be imported."
-                   "Running without topological loss function. %s" % e)
+  ripsloss = None
+  absl.logging.warn("Rips Loss couldn't be imported."
+                    "Running without topological loss function. %s" % e)
 
 class GANLoss(enum.Enum):
   JSD = 1
@@ -42,7 +43,7 @@ def sigloss(scale):
       norm = (2**2 * c * h * w) ** 0.5
       dist_x = dist_x / float(norm)
     else:
-      dist_x = dist_x / dist_x.max()
+      dist_x = dist_x / (dist_x.max() + 1e-8)
     loss = loss_fn(dist_out, dist_x)
     loss = loss / x.shape[0]
     return loss
@@ -74,7 +75,7 @@ def discloss(loss_type, disc, grad_pen_fn=None, pen_weight=10., noisy_labels=Fal
       real_labels = real_labels * torch.distributions.uniform.Uniform(0.9, 1).sample()
       fake_labels = fake_labels * torch.distributions.uniform.Uniform(0, 0.1).sample()
     else:
-      fake_labels = fake_labels * 0
+      fake_labels = torch.zeros_like(fake_labels)
     if torch.cuda.is_available():
       real_labels = real_labels.cuda()
       fake_labels = fake_labels.cuda()
